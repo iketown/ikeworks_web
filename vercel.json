@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:section(dev|design|music|redux)/:rest*",
+      "destination": "https://ikeworks-web-g6yihdju5-ike76.vercel.app/:section/:rest*",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    { "source": "/favicon.ico", "destination": "/icon.png" }
+  ]
+}
