@@ -8,12 +8,6 @@ const title = 'Brian ‘IKE’ Eichenberger | Singer, arranger & musical directo
 const description = 'Meet Brian “Ike” Eichenberger, co-founder of The Swell, and follow his path from The Four Freshmen to The Beach Boys.'
 const portrait = 'Ike playing guitar onstage at EPCOT'
 
-function Wave() {
-  return <svg aria-hidden="true" width="41" height="32" viewBox="0 0 41 32" fill="none" stroke="currentColor" strokeWidth="3.3">
-    {[6,15,24].map(y => <path key={y} d={`M1 ${y} q5 -6 13 0 t14 0 t12 0`} />)}
-  </svg>
-}
-
 function Signature() {
   return <span className="signature inline-block relative">Ike
     <svg aria-hidden="true" className="absolute w-full" viewBox="0 0 86 16" fill="currentColor">
@@ -39,7 +33,7 @@ function Masthead() {
 
 function BandLink() {
   return <a className="text-link inline-flex gap-2 items-center font-bold" href={swell}>
-    Visit The Swell <ArrowUpRight size={19} aria-hidden="true" weight="bold"/>
+    The Swell’s website <ArrowUpRight size={19} aria-hidden="true" weight="bold"/>
   </a>
 }
 
@@ -64,9 +58,8 @@ function Stage() {
     <section id="swell" className="overflow-hidden">
       <div className="frame grid items-center md:grid-cols-2">
         <div className="project">
-          <div className="eyebrow flex items-center gap-4"><Wave/> My current band</div>
-          <h2>The Swell</h2>
-          <p>Growing up in Minnesota, I wore out a Beach Boys cassette singing along to “Help Me, Rhonda.” Now Chris and I get to sing those songs with a five-piece band, working out the harmonies right down to the last vowel.</p>
+          <h2><img className="swell-logo" src="images/swell-logo.svg" width="800" height="346" alt="The Swell"/></h2>
+          <p>I started The Swell with my friend and Beach Boys bandmate Chris Cron. It’s our tribute to one of our favorite bands.</p>
           <BandLink/>
         </div>
         <div className="band-photo relative isolate self-end">
@@ -80,6 +73,7 @@ function Stage() {
 const stories = [
   {
     band:'The Beach Boys', photo:'beach-boys', alt:'Ike with The Beach Boys on stage',
+    logo:{src:'images/beach-boys-logo.webp', width:720, height:364},
     copy:'I recorded myself singing every part of “Wouldn’t It Be Nice” to audition for Brian Wilson’s band. A year later, in 2015, I joined The Beach Boys’ touring band. I sang the high parts, played bass and guitar, and became musical director in 2023.'
   },
   {
@@ -93,11 +87,11 @@ function History() {
     <div className="frame">
       <h2>My story</h2>
       <div className="chapters grid gap-12 lg:gap-20">
-        {stories.map(({band, photo, alt, copy}) =>
+        {stories.map(({band, photo, alt, copy, logo}) =>
           <article key={photo}>
-            <img src={`images/${photo}.webp`} loading="lazy" className="object-cover w-full" alt={alt}/>
+            <img src={`images/${photo}.webp`} loading="lazy" className="chapter-photo object-cover w-full" alt={alt}/>
             <div>
-              <h3>{band}</h3>
+              <h3>{logo ? <img className="chapter-logo" {...logo} alt={band} loading="lazy"/> : band}</h3>
               <p>{copy}</p>
             </div>
           </article>)}
